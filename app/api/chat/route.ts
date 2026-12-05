@@ -1,11 +1,12 @@
 import { streamText, UIMessage, convertToModelMessages } from "ai"
-import { createOpenRouter } from "@openrouter/ai-sdk-provider"
+import { createOpenAI } from "@ai-sdk/openai"
 import { SYSTEM_PROMPT } from "@/lib/system-prompt"
 
 export const maxDuration = 30
 
-const openrouter = createOpenRouter({
+const openrouter = createOpenAI({
   apiKey: process.env.OPENROUTER_API_KEY,
+  baseURL: "https://openrouter.ai/api/v1",
 })
 
 export async function POST(req: Request) {
@@ -29,4 +30,4 @@ export async function POST(req: Request) {
     sendSources: true,
     sendReasoning: true,
   })
-})
+}
