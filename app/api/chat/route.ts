@@ -1,7 +1,12 @@
 import { streamText, UIMessage, convertToModelMessages } from "ai"
+import { createOpenRouter } from "@openrouter/ai-sdk-provider"
 import { SYSTEM_PROMPT } from "@/lib/system-prompt"
 
 export const maxDuration = 30
+
+const openrouter = createOpenRouter({
+  apiKey: process.env.OPENROUTER_API_KEY,
+})
 
 export async function POST(req: Request) {
   const {
@@ -15,7 +20,7 @@ export async function POST(req: Request) {
   } = await req.json()
 
   const result = streamText({
-    model: webSearch ? "perplexity/sonar" : model,
+    model: openrouter(webSearch ? "perplexity/sonar" : model),
     messages: await convertToModelMessages(messages),
     system: SYSTEM_PROMPT,
   })
